@@ -1,0 +1,28 @@
+:root {
+  color-scheme: dark;
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  color: #f2f6fa;
+  background: #050914;
+  font-synthesis: none;
+  --bg-primary: #050914;
+  --bg-secondary: #080e1a;
+  --surface: #0c1422;
+  --surface-raised: #101b2b;
+  --surface-hover: #132137;
+  --border: rgba(150, 180, 220, 0.12);
+  --border-strong: rgba(150, 180, 220, 0.22);
+  --text-primary: #f2f6fa;
+  --text-secondary: #8997a9;
+  --text-tertiary: #7d8da2;
+  --accent: #4d8dff;
+  --accent-bright: #76a9ff;
+  --success: #50d890;
+  --warning: #f0ad4e;
+  --critical: #ff5c68;
+  --radius-panel: 7px;
+  --radius-control: 5px;
+  --sidebar-width: 68px;
+  --topbar-height: 64px;
+  --ease: 160ms ease;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}

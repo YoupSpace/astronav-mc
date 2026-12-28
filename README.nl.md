@@ -10,36 +10,41 @@ Stel je AstroNav Nano in, importeer vluchtlogs en speel je missies opnieuw af.
 
 <br>
 
-<a href="https://github.com/YoupSpace/astronav-mc-releases/releases/latest"><img src="assets/download.nl.svg" height="60" alt="Download voor Windows en Linux"></a>
+<a href="https://github.com/YoupSpace/astronav-mc/releases/latest"><img src="assets/download.nl.svg" height="60" alt="Download voor Windows en Linux"></a>
 
-<a href="https://github.com/YoupSpace/astronav-mc-releases/releases/latest"><img src="https://img.shields.io/github/v/release/YoupSpace/astronav-mc-releases?style=flat&labelColor=071018&color=1b8f83&logo=github&label=Versie" alt="Versie"></a>
-<a href="https://github.com/YoupSpace/astronav-mc-releases/releases"><img src="https://img.shields.io/github/downloads/YoupSpace/astronav-mc-releases/total?style=flat&labelColor=071018&color=1b8f83&label=Downloads" alt="Downloads"></a>
+<a href="https://github.com/YoupSpace/astronav-mc/releases/latest"><img src="https://img.shields.io/github/v/release/YoupSpace/astronav-mc?style=flat&labelColor=071018&color=1b8f83&logo=github&label=Versie" alt="Versie"></a>
+<a href="https://github.com/YoupSpace/astronav-mc/releases"><img src="https://img.shields.io/github/downloads/YoupSpace/astronav-mc/total?style=flat&labelColor=071018&color=1b8f83&label=Downloads" alt="Downloads"></a>
 <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1b8f83?style=flat&labelColor=071018" alt="Windows 10 en 11">
 <img src="https://img.shields.io/badge/Linux-x86__64-1b8f83?style=flat&labelColor=071018" alt="Linux x86_64">
+<a href="LICENSE"><img src="https://img.shields.io/badge/Licentie-GPL--3.0-1b8f83?style=flat&labelColor=071018" alt="Licentie: GPL-3.0"></a>
 
 </div>
 
 <p align="center">
-  <img src="assets/screenshots/overview.png" alt="Voertuigoverzicht in AstroNav Mission Control">
+  <img src="assets/screenshots/overview.png" alt="Overzichtspagina van AstroNav Mission Control">
 </p>
 
-AstroNav Mission Control (AstroNav MC) is de officiële desktopapplicatie voor Windows en Linux voor de **AstroNav Nano**-flightcontroller van [YoupSpace](https://youpspace.com). Gebruik de app om je Nano in te stellen, vluchtlogs te importeren en je missies terug te kijken, volledig offline.
+AstroNav Mission Control (AstroNav MC) is de gratis, open-source desktopapp voor de **[AstroNav Nano](https://github.com/YoupSpace/AstroNav-Nano)**, een flightcontroller en datalogger voor modelraketten van [YoupSpace](https://youpspace.com). De app draait op Windows en Linux, en je vluchten blijven op je computer.
 
 ## Functies
 
 - **Automatische detectie.** Vindt je AstroNav Nano via USB, ook als er meer dan één is aangesloten, en toont identiteit, gezondheid en laatste vlucht.
 - **Veilig instellen.** Wijzig vluchtschatting, lanceerdetectie, recovery en de status-LEDs met validatie, een lokale herstelkopie en controle door terug te lezen. Toon alles in metrische of imperiale eenheden.
-- **Missie terugkijken.** Speel vluchten af met gesynchroniseerde grafieken voor hoogte, snelheid, versnelling, rol/pitch, temperatuur en luchtdruk, plus een 3D-weergave van de stand van de raket.
+- **Vluchtschatting.** Schat apogeum en topsnelheid op basis van je raket en motor, en vergelijk ze met de echte vlucht.
+- **Vlucht terugkijken.** Speel vluchten af met gesynchroniseerde grafieken voor hoogte, snelheid, versnelling, rol/pitch, temperatuur en luchtdruk, plus een 3D-weergave van de stand van de raket.
 - **Firmware-updates.** Installeer nieuwe AstroNav Nano-firmware vanuit de app. De firmware wordt gedownload en gecontroleerd voordat je Nano wordt aangeraakt.
 - **Video-overlay.** Zet je telemetrie over je lanceervideo en exporteer het resultaat als MP4.
-- **Offline archief.** Importeer vluchtlogs in een lokale bibliotheek die ook zonder apparaat beschikbaar blijft, en exporteer ze als CSV.
-- **Privé.** Je vluchten en instellingen blijven op je computer. De app neemt alleen contact op met GitHub, om op app- en firmware-updates te controleren.
+- **Lokale bibliotheek.** Importeer vluchtlogs, zodat ze ook zonder apparaat beschikbaar blijven, en exporteer ze als CSV.
 
-AstroNav MC werkt met een AstroNav Nano in USB-opslagmodus. Het is een bestandsgebaseerde tool. De app geeft geen live telemetrie. Het enige seriële commando is de herstart naar de bootloader tijdens een firmware-update.
+| Speel een vlucht af | Vergelijk je vluchten | Stel je Nano in |
+|---|---|---|
+| <img src="assets/screenshots/replay.png" alt="Een vlucht met grafieken, een 3D-raket en de cijfers van de vlucht"> | <img src="assets/screenshots/flights.png" alt="Tabel met vluchten en hun hoogtecurves"> | <img src="assets/screenshots/settings.png" alt="Instellingen van de AstroNav Nano naast een tekening van de volgende vlucht"> |
+
+AstroNav MC leest en schrijft bestanden op een Nano in USB-opslagmodus. De app toont geen live telemetrie.
 
 ## Snel aan de slag
 
-1. **Installeren.** Download AstroNav MC uit de [nieuwste release](https://github.com/YoupSpace/astronav-mc-releases/releases/latest).
+1. **Installeren.** Download AstroNav MC uit de [nieuwste release](https://github.com/YoupSpace/astronav-mc/releases/latest).
    - **Windows:** voer het installatieprogramma (`*-setup.exe`) uit. Je hebt geen beheerdersrechten nodig.
    - **Linux:** download de `*.AppImage`, maak hem uitvoerbaar (`chmod +x`) en start hem. De AppImage werkt zichzelf bij. Op Debian of Ubuntu kun je ook het `*.deb`-pakket installeren, en op Fedora of openSUSE het `*.rpm`-pakket.
 2. **Aansluiten.** Voed je AstroNav Nano via USB en zet hem in USB-opslagmodus. AstroNav MC vindt hem automatisch.
@@ -49,12 +54,6 @@ De [handleiding van AstroNav MC](https://wiki.youpspace.com/software/astronav-mc
 
 > [!WARNING]
 > De AstroNav Nano kan ontstekings- en bergingshardware aansturen. Lees de [veiligheidsdocumentatie](https://wiki.youpspace.com/) voordat je een batterij, E-match of andere pyrohardware aansluit. Laat **Fire apogee pyro** uitgeschakeld, tenzij je bergingssysteem is aangesloten en voor die uitgang is ingesteld.
-
-## Over YoupSpace
-
-[YoupSpace](https://youpspace.com) is de plek van Youp voor projecten, producten en meer. YoupSpace bouwt en verkoopt hardwarekits, zoals de AstroNav-flightcontrollerkit, en deelt het bouwproces online. Het motto: *anything is possible, you decide your limits.*
-
-AstroNav begon als modelraketproject om een raket te bouwen die 200+ meter hoog vliegt. Daaruit is de **[AstroNav Nano](https://youpspace.com/astronav-nano/)** ontstaan: een compacte flightcontroller en vluchtdatalogger voor modelraketten en vergelijkbare voertuigen. De Nano meet beweging en omgeving, herkent vluchtfasen, logt de missie en kan op het apogeum het bergingssysteem activeren als dat is ingeschakeld en ingesteld.
 
 ## Meer informatie
 
@@ -93,21 +92,36 @@ Controleer of de Nano in USB-opslagmodus staat en of je computer hem heeft gekop
 **Kan ik AstroNav MC zonder Nano gebruiken?**
 Ja. Vluchten die je eerder hebt geïmporteerd, blijven beschikbaar in de lokale bibliotheek.
 
-**Toont AstroNav MC live telemetrie?**
-Nee. AstroNav MC werkt met de bestanden die de Nano in USB-opslagmodus bewaart.
-
-**Mag ik het installatieprogramma met een vriend delen?**
-Deel de link naar deze pagina. De licentie staat het verspreiden van het installatieprogramma niet toe.
-
 </details>
+
+## Zelf bouwen
+
+Je hebt Node.js 24 of nieuwer, Rust stable en de [vereisten van Tauri 2](https://v2.tauri.app/start/prerequisites/) nodig.
+
+```sh
+git clone https://github.com/YoupSpace/astronav-mc.git
+cd astronav-mc
+npm install
+npm run tauri dev
+```
+
+De [ontwikkelhandleiding](docs/development.md) (Engelstalig) beschrijft de Linux-pakketten, werken zonder Nano, de controles en de architectuur.
+
+## Bijdragen
+
+Meld bugs en ideeën bij de [issues](https://github.com/YoupSpace/astronav-mc/issues). Lees [CONTRIBUTING.md](CONTRIBUTING.md) (Engelstalig) voordat je een pull request opent. Meld beveiligingsproblemen privé, volgens het [beveiligingsbeleid](SECURITY.md) (Engelstalig).
 
 ## Ondersteuning
 
-Lees eerst de [probleemoplossing](https://wiki.youpspace.com/). Een beveiligingsprobleem meld je volgens het [beveiligingsbeleid](SECURITY.md) (Engelstalig). Voor andere vragen mail je naar [youpspace@outlook.com](mailto:youpspace@outlook.com) of gebruik je de [supportpagina](https://youpspace.com/support/).
+Lees eerst de [probleemoplossing](https://wiki.youpspace.com/). Voor andere vragen mail je naar [youpspace@outlook.com](mailto:youpspace@outlook.com) of gebruik je de [supportpagina](https://youpspace.com/support/).
 
 ## Licentie
 
-AstroNav Mission Control is gratis te gebruiken, maar het is **closed-source, propriëtaire software**. Je mag de app niet verspreiden, wijzigen of reverse-engineeren. Zie [LICENSE](LICENSE) (Engelstalig). Open-sourceonderdelen en hun licenties staan in [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt).
+AstroNav Mission Control valt onder de [GNU General Public License v3.0](LICENSE) (Engelstalig). Je mag de app gebruiken, aanpassen en delen. Verspreid je een aangepaste versie, dan moet je de broncode daarvan onder dezelfde licentie publiceren. De app komt zonder enige garantie.
+
+De licentie geldt niet voor de namen "YoupSpace" en "AstroNav" en hun logo's. Geef een aangepaste versie een eigen naam en logo, en presenteer die niet als officieel YoupSpace-product.
+
+[THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) noemt de meegeleverde open-sourceonderdelen en hun licenties. Versies vóór v0.6.0 houden de licentie waaronder ze zijn uitgebracht.
 
 <br>
 
@@ -115,6 +129,6 @@ AstroNav Mission Control is gratis te gebruiken, maar het is **closed-source, pr
 
 [Website](https://youpspace.com) · [Wiki](https://wiki.youpspace.com/) · [Handleiding](https://wiki.youpspace.com/software/astronav-mc/) · [AstroNav Nano](https://youpspace.com/astronav-nano/) · [Shop](https://youpspace.com/shop/) · [Contact](https://youpspace.com/contact/)
 
-Copyright © 2026 [YoupSpace](https://youpspace.com). Alle rechten voorbehouden.
+Copyright © 2026 [YoupSpace](https://youpspace.com)
 
 </div>

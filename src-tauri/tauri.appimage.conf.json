@@ -1,0 +1,9 @@
+{
+  "bundle": {
+    "linux": {
+      "appimage": {
+        "files": { "usr/share": "target/appimage-licenses" }
+      }
+    }
+  }
+}

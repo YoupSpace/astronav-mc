@@ -1,0 +1,1016 @@
+.rocket-replay {
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: radial-gradient(circle at center, rgba(77, 141, 255, 0.06), transparent 52%);
+}
+.rocket-replay__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 18px 0;
+}
+.rocket-replay__head h2 {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.rocket-replay__head > span {
+  color: var(--accent-bright);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.rocket-replay svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.rocket-replay__guide,
+.rocket-replay__roll-ring {
+  fill: none;
+  stroke: rgba(137, 151, 169, 0.2);
+  stroke-width: 1;
+}
+.rocket-replay__guide--dash,
+.rocket-replay__roll-ring {
+  stroke-dasharray: 2 5;
+}
+.rocket-replay__body,
+.rocket-replay__fin {
+  fill: #e2e8ef;
+  stroke: #607084;
+  stroke-width: 1;
+}
+.rocket-replay__band {
+  fill: var(--accent);
+}
+.rocket-replay__roll-marker,
+.rocket-replay__altitude-marker {
+  fill: var(--accent-bright);
+}
+.rocket-replay__exhaust {
+  fill: transparent;
+}
+.rocket-replay__exhaust.is-active {
+  fill: var(--warning);
+  filter: drop-shadow(0 0 4px rgba(240, 173, 78, 0.42));
+}
+.rocket-replay__vehicle {
+  transition: transform 120ms linear;
+}
+.rocket-replay__text {
+  fill: var(--text-tertiary);
+  font:
+    12px 'Segoe UI',
+    sans-serif;
+}
+.rocket-replay__value {
+  fill: var(--text-secondary);
+  font:
+    13px 'Cascadia Mono',
+    monospace;
+}
+.rocket-replay figcaption {
+  padding: 6px 18px 10px;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.flight-estimates__bar {
+  position: relative;
+  flex: 1;
+  min-width: 90px;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.flight-estimates__band {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 3px;
+  background: rgba(77, 141, 255, 0.35);
+}
+.flight-estimates__tick {
+  position: absolute;
+  top: -3px;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--text-secondary);
+}
+.flight-estimates__dot {
+  position: absolute;
+  top: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+.flight-estimates__bar--inside .flight-estimates__dot {
+  background: var(--success);
+}
+.flight-estimates__bar--above .flight-estimates__dot {
+  background: var(--warning);
+}
+.attitude-3d {
+  min-height: 0;
+  margin: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: radial-gradient(circle at center, rgba(77, 141, 255, 0.07), transparent 60%);
+  overflow: hidden;
+}
+.attitude-3d__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 14px 18px 0;
+}
+.attitude-3d__head h2 {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.attitude-3d__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -6px -8px 0 0;
+}
+.attitude-3d__actions > span {
+  color: var(--accent-bright);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.attitude-3d__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8;
+  background: rgba(3, 7, 14, 0.72);
+  backdrop-filter: blur(3px);
+}
+.attitude-3d--expanded {
+  position: fixed;
+  z-index: 9;
+  top: calc(var(--topbar-height) + 14px);
+  left: calc(var(--sidebar-width) + 18px);
+  right: 18px;
+  bottom: 104px;
+  background-color: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.attitude-3d__stage {
+  position: relative;
+  min-height: 0;
+}
+.attitude-3d__stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.attitude-3d__stage canvas:active {
+  cursor: grabbing;
+}
+.attitude-3d__message {
+  margin: 0;
+  padding: 40px 18px;
+  color: var(--text-secondary);
+  font-size: 0.82rem;
+  text-align: center;
+}
+.attitude-3d__warning {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 12px;
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--warning);
+  background: rgba(240, 173, 78, 0.1);
+  border: 1px solid rgba(240, 173, 78, 0.3);
+  border-radius: 6px;
+  font-size: 0.75rem;
+}
+.attitude-3d__readout {
+  position: absolute;
+  top: 6px;
+  right: 18px;
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  text-align: right;
+  pointer-events: none;
+}
+.attitude-3d__readout dt {
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.attitude-3d__readout dd {
+  margin: 0;
+  color: var(--text-secondary);
+  font:
+    0.8125rem 'Cascadia Mono',
+    monospace;
+}
+.attitude-3d__legend {
+  position: absolute;
+  top: 6px;
+  left: 18px;
+  display: grid;
+  gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.attitude-3d__legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font:
+    0.75rem 'Cascadia Mono',
+    monospace;
+}
+.attitude-3d__legend i {
+  width: 14px;
+  height: 3px;
+  border-radius: 2px;
+}
+.attitude-3d figcaption {
+  padding: 8px 16px 12px;
+  color: var(--text-tertiary);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.attitude-3d__canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.replay-page:has(.checks-bar) {
+  --checks-height: 68px;
+}
+.replay-page:has(.checks-bar--problem) {
+  --checks-height: 101px;
+}
+.checks-bar {
+  display: flex;
+  margin-bottom: 14px;
+}
+.checks-bar--problem {
+  flex-direction: column;
+}
+.checks-bar__verdict {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0;
+  padding: 8px 18px;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+.checks-bar__verdict svg {
+  flex: none;
+}
+.checks-bar__verdict span {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  white-space: normal;
+}
+.checks-bar dl {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0 6px;
+  border-left: 1px solid var(--border);
+}
+.checks-bar--problem dl {
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+.checks-bar dl > div {
+  flex: 1 0 auto;
+  padding: 8px 12px;
+}
+.checks-bar dt {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.checks-bar dd {
+  margin: 1px 0 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+.replay-page .is-success {
+  color: var(--success);
+}
+.replay-page .is-warning {
+  color: var(--warning);
+}
+.replay-page .is-critical {
+  color: var(--critical);
+}
+.replay {
+  --strips-height: max(520px, calc(100vh - 260px - var(--checks-height, 0px)));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+}
+.strips {
+  --strip-columns: 104px 40px minmax(0, 1fr) 84px;
+  --plot-left: 164px;
+  --plot-right: 94px;
+  position: relative;
+  min-height: var(--strips-height);
+  display: grid;
+  padding: 12px 18px 10px;
+}
+.strips__phases {
+  position: relative;
+  margin: 0 var(--plot-right) 0 var(--plot-left);
+}
+.strips__phases span {
+  position: absolute;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.strips__phases span::first-letter,
+.playback-timeline button::first-letter {
+  text-transform: uppercase;
+}
+.strips__phases .is-current {
+  color: var(--accent-bright);
+}
+.strips__phases .is-last,
+.playback-timeline .is-last {
+  transform: translateX(-100%);
+}
+.strip {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: var(--strip-columns);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 10px;
+  border-top: 1px solid var(--border);
+}
+.strip__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 0 6px;
+  padding-top: 7px;
+}
+.strip__title h2 {
+  width: 100%;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.strip__title span {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.strip__title small {
+  width: 100%;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+.strip__title button,
+.chart-panel__head button {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: var(--text-tertiary);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.strip__title button:hover,
+.chart-panel__head button:hover {
+  color: var(--text-primary);
+}
+.strip__scale {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  text-align: right;
+}
+.strip__plot {
+  position: relative;
+  min-height: 0;
+}
+.strip__plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.strip__plot path {
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+.strip__plot circle {
+  fill: var(--critical);
+}
+.strip__phase {
+  stroke: rgba(137, 151, 169, 0.25);
+  stroke-dasharray: 4 4;
+}
+.strip__zero {
+  stroke: rgba(150, 180, 220, 0.12);
+}
+.strip__none {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+.strip__now {
+  display: grid;
+  align-content: center;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.strip__now > strong {
+  font-size: 0.9375rem;
+  text-align: right;
+}
+.strip__now label,
+.strip__now div {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 19px;
+  color: var(--text-secondary);
+}
+.strip__now label {
+  cursor: pointer;
+}
+.strip__now label strong,
+.strip__now div strong {
+  margin-left: auto;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.strip__now input,
+.telemetry-chart__readings input {
+  width: 12px;
+  height: 12px;
+  margin: 0;
+  cursor: pointer;
+}
+.strip__now .is-off strong,
+.telemetry-chart__readings .is-off strong {
+  color: var(--text-tertiary);
+}
+.strips__time {
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+.strips__time > div {
+  position: absolute;
+  inset: 6px var(--plot-right) 0 var(--plot-left);
+}
+.strips__time > div span {
+  position: absolute;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.strips__time > div span:first-child {
+  transform: none;
+}
+.strips__time p {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  margin: 0;
+}
+.strips__time p strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.strips__cursor {
+  position: absolute;
+  top: 36px;
+  bottom: 34px;
+  left: calc(18px + var(--plot-left));
+  right: calc(18px + var(--plot-right));
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.strips__cursor span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--critical);
+  pointer-events: none;
+}
+.replay-side {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(230px, 1fr) auto;
+  padding: 0;
+}
+.replay-side > .skeleton {
+  display: grid;
+  padding: 18px;
+}
+.replay-numbers {
+  grid-row: 2;
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--border);
+}
+.replay-numbers h2 {
+  margin: 0 0 12px;
+}
+.replay-numbers dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.replay-numbers dt {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.replay-numbers dd {
+  min-height: 24px;
+  margin: 2px 0 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.replay-numbers dd small {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.replay-numbers > .bone {
+  margin-top: 14px;
+}
+.estimate-summary {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.estimate-summary h3 {
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.estimate-row {
+  display: grid;
+  gap: 5px;
+}
+.estimate-row p {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+.estimate-row strong {
+  font-weight: 600;
+}
+.estimate-row .is-inside {
+  color: var(--success);
+}
+.estimate-row .is-too-fast {
+  color: var(--warning);
+}
+.estimate-summary > small,
+.estimate-row small {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.playback-bar {
+  position: sticky;
+  bottom: 10px;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 8px 14px;
+  background: rgba(8, 14, 26, 0.96);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+}
+.playback-bar__controls {
+  display: flex;
+  gap: 3px;
+}
+.playback-bar__time {
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.playback-bar__speed {
+  height: 34px;
+  padding: 0 24px 0 9px;
+  background: var(--surface-raised);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-size: 0.8125rem;
+}
+.playback-timeline {
+  flex: 1;
+  min-width: 0;
+}
+.playback-timeline__phases {
+  position: relative;
+  height: 22px;
+  /* Half the width of the slider's thumb, so a mark is where the thumb stops. */
+  margin: 0 8px;
+}
+.playback-timeline__phases > span {
+  position: absolute;
+  bottom: 0;
+  height: 100%;
+  border-left: 1px solid var(--border-strong);
+}
+.playback-timeline button {
+  height: 20px;
+  padding: 0 6px;
+  color: var(--text-secondary);
+  background: none;
+  border: 0;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.playback-timeline button:hover {
+  color: var(--text-primary);
+}
+.playback-timeline .is-current {
+  color: var(--accent-bright);
+}
+.playback-timeline input {
+  display: block;
+  width: 100%;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.separate-charts {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 14px;
+}
+.separate-charts > p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.separate-charts > p strong {
+  color: var(--text-primary);
+}
+/* With an odd number of charts the first one takes a full row, so no place stays empty. */
+.separate-charts > .chart-panel:first-child:nth-last-child(even) {
+  grid-column: 1 / -1;
+}
+.separate-charts + .replay-side {
+  position: sticky;
+  top: calc(var(--topbar-height) + 14px);
+  align-self: start;
+  height: var(--strips-height);
+}
+.chart-panel {
+  --chart-height: 180px;
+  min-width: 0;
+  padding: 12px 16px 8px;
+}
+.chart-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+.chart-panel__head h2 {
+  margin: 0;
+  font-size: 0.875rem;
+}
+.telemetry-chart {
+  display: grid;
+  gap: 8px;
+}
+.telemetry-chart__readings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 22px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.telemetry-chart__readings > span,
+.telemetry-chart__readings > label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.telemetry-chart__readings > label {
+  cursor: pointer;
+}
+.telemetry-chart__readings i {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+.telemetry-chart__readings strong {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+.telemetry-chart__canvas {
+  height: var(--chart-height, min(540px, calc(100vh - 230px)));
+}
+.replay-warnings ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.replay-warnings li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+}
+.flight-analysis {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  margin-top: 14px;
+  scroll-margin-top: calc(var(--topbar-height) + 14px);
+  outline: none;
+}
+.flight-analysis > section {
+  padding: 16px 18px;
+}
+.flight-analysis h2 {
+  margin: 0 0 12px;
+}
+.flight-analysis table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.flight-analysis th {
+  padding: 7px 0;
+  font-weight: 600;
+  text-align: left;
+}
+.flight-analysis thead th {
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.flight-analysis tbody tr {
+  border-top: 1px solid var(--border);
+}
+.flight-analysis__note,
+.flight-estimates > p,
+.flight-estimates__list p {
+  margin: 0 0 12px;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.flight-estimates .estimate-row {
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.estimate-row b {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+.flight-estimates__list h3 {
+  margin: 0 0 4px;
+  font-size: 0.875rem;
+}
+.flight-estimates__list dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  margin: 0 0 14px;
+  font-size: 0.875rem;
+}
+.flight-estimates__list dt {
+  color: var(--text-secondary);
+}
+.flight-estimates__list dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+}
+.flight-estimates__list .button {
+  width: 100%;
+}
+.flight-estimates__list .button svg {
+  margin-right: 6px;
+}
+.flight-profile {
+  position: relative;
+  height: 220px;
+  margin: 0 0 32px;
+  border-bottom: 1px solid var(--border-strong);
+}
+.flight-profile svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.flight-profile path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+.flight-profile__band {
+  position: absolute;
+  inset-inline: 0;
+  background: rgba(77, 141, 255, 0.12);
+}
+.flight-profile__band span {
+  position: absolute;
+  top: 5px;
+  right: 8px;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+}
+.flight-profile i {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: var(--text-primary);
+}
+.flight-profile > span {
+  position: absolute;
+  font-size: 0.75rem;
+  white-space: nowrap;
+}
+.flight-profile .is-above {
+  transform: translate(-50%, -24px);
+}
+.flight-profile .is-below {
+  transform: translate(-50%, 9px);
+}
+.flight-profile .is-right {
+  transform: translate(10px, -50%);
+}
+.flight-checks,
+.replay-warnings {
+  grid-column: 1 / -1;
+}
+.flight-checks ul {
+  margin: 0;
+  padding: 0;
+  columns: 2;
+  column-gap: 36px;
+  list-style: none;
+}
+.flight-checks li {
+  display: grid;
+  grid-template-columns: 128px 104px minmax(0, 1fr);
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--border);
+  break-inside: avoid;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+.flight-checks p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+@media (max-width: 1100px) {
+  .flight-checks ul {
+    columns: 1;
+  }
+  .replay {
+    grid-template-columns: minmax(0, 1fr) 250px;
+  }
+  .strips {
+    --strip-columns: 92px 34px minmax(0, 1fr) 76px;
+    --plot-left: 146px;
+    --plot-right: 86px;
+  }
+}
+@media (max-width: 760px) {
+  .checks-bar {
+    flex-direction: column;
+  }
+  .checks-bar__verdict {
+    flex-wrap: wrap;
+  }
+  .checks-bar dl {
+    border: 0;
+    border-top: 1px solid var(--border);
+  }
+  .flight-analysis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .separate-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .separate-charts + .replay-side {
+    position: static;
+    height: auto;
+  }
+  .replay {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .strips {
+    --strips-height: 860px;
+    --plot-left: 44px;
+    --plot-right: 0px;
+    padding-inline: 14px;
+  }
+  .strips__cursor {
+    left: calc(14px + var(--plot-left));
+    right: 14px;
+  }
+  .strip {
+    grid-template: auto minmax(0, 1fr) / 34px minmax(0, 1fr);
+    gap: 2px 10px;
+    padding-bottom: 6px;
+  }
+  .strip__title {
+    grid-area: 1 / 1 / 2 / -1;
+    position: relative;
+    z-index: 1;
+    width: max-content;
+    max-width: 45%;
+    padding-top: 4px;
+  }
+  .strip__title h2 {
+    width: auto;
+  }
+  .strip__now {
+    grid-area: 1 / 2;
+    position: relative;
+    z-index: 1;
+    justify-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0 8px;
+  }
+  .strip__title small,
+  .strips__time p {
+    display: none;
+  }
+  .playback-bar {
+    flex-wrap: wrap;
+  }
+  .playback-timeline {
+    order: 1;
+    flex-basis: 100%;
+  }
+}

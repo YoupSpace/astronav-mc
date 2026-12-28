@@ -1,0 +1,1 @@
+Connect the Nano over USB. Edit only the [settings] section and safely eject when finished.
