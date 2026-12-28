@@ -19,7 +19,7 @@ Mission Control works with the files on the Nano over USB. It does not show live
 
 ## Connect the Nano
 
-1. Connect the Nano with USB and put it in USB storage mode.
+1. Connect the Nano with USB. It goes to USB storage mode by itself.
 2. Start Mission Control. It finds the Nano when its drive is mounted. On Linux, open the drive once in your file manager if your desktop does not mount USB drives automatically.
 3. Check the top right of the window. It shows the model and the serial number of the Nano.
 
@@ -290,7 +290,7 @@ A message appears above the page when a new version is available. Select **Insta
 
 | Problem | What to do |
 |---|---|
-| **No flight computer connected** | Put the Nano in USB storage mode and connect it again. Check that your file manager shows its drive. |
+| **No flight computer connected** | Unplug the Nano and connect it with USB again. Check that your file manager shows its drive. |
 | An action failed | Read the message, check that the Nano is still connected, and try again. |
 | Saved settings do nothing | Select **Eject to apply**. The Nano applies settings only after an eject. |
 | Saving reports a conflict | See [When the settings changed somewhere else](#when-the-settings-changed-somewhere-else). |

@@ -14,8 +14,6 @@ Configure your AstroNav Nano, import its flight logs and replay your flights.
 
 <a href="https://github.com/YoupSpace/astronav-mc/releases/latest"><img src="https://img.shields.io/github/v/release/YoupSpace/astronav-mc?style=flat&labelColor=071018&color=1b8f83&logo=github&label=Release" alt="Release"></a>
 <a href="https://github.com/YoupSpace/astronav-mc/releases"><img src="https://img.shields.io/github/downloads/YoupSpace/astronav-mc/total?style=flat&labelColor=071018&color=1b8f83&label=Downloads" alt="Downloads"></a>
-<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1b8f83?style=flat&labelColor=071018" alt="Windows 10 and 11">
-<img src="https://img.shields.io/badge/Linux-x86__64-1b8f83?style=flat&labelColor=071018" alt="Linux x86_64">
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-1b8f83?style=flat&labelColor=071018" alt="License: GPL-3.0"></a>
 
 </div>
@@ -47,13 +45,13 @@ AstroNav MC reads and writes files on a Nano in USB storage mode. It does not sh
 1. **Install.** Download AstroNav MC from the [latest release](https://github.com/YoupSpace/astronav-mc/releases/latest).
    - **Windows:** run the installer (`*-setup.exe`). No administrator rights are needed.
    - **Linux:** download the `*.AppImage`, make it executable (`chmod +x`), and start it. The AppImage updates itself. On Debian or Ubuntu you can also install the `*.deb` package, and on Fedora or openSUSE the `*.rpm` package.
-2. **Connect.** Power your AstroNav Nano over USB and put it in USB storage mode. AstroNav MC finds it automatically.
+2. **Connect.** Connect your AstroNav Nano with USB. It then goes to USB storage mode by itself, and AstroNav MC finds it automatically.
 3. **Fly and replay.** Configure your Nano under **Settings**, then open or import your flight logs under **Flights** to replay them.
 
 The [AstroNav MC software manual](https://wiki.youpspace.com/software/astronav-mc/) explains every screen in detail.
 
 > [!WARNING]
-> The AstroNav Nano can control ignition and deployment hardware. Read the [safety documentation](https://wiki.youpspace.com/) before you connect a battery, E-match, or other pyro hardware. Keep **Fire apogee pyro** disabled unless your recovery system is connected and configured for that output.
+> The AstroNav Nano can control ignition and deployment hardware. Read the [safety documentation](https://wiki.youpspace.com/safety/) before you connect a battery, E-match, or other pyro hardware. Keep **Fire apogee pyro** disabled unless your recovery system is connected and configured for that output.
 
 ## More information
 
@@ -87,7 +85,7 @@ Discord activity is off by default. If you turn it on, the app talks only to the
 <summary><b>FAQ</b></summary>
 
 **My Nano is not detected.**
-Make sure the Nano is in USB storage mode and that your computer has mounted it. On Linux, open the drive once in your file manager if your desktop does not mount USB drives automatically. Check the [troubleshooting guide](https://wiki.youpspace.com/) for more steps.
+After an eject, unplug the Nano and connect it again. Check that your file manager shows its drive. On Linux, open the drive once in your file manager if your desktop does not mount USB drives automatically. The [installation guide](https://wiki.youpspace.com/software/installation/#if-the-nano-is-not-detected) has more steps.
 
 **Can I use AstroNav MC without a Nano?**
 Yes. Flights that you imported before stay available in the local library.
@@ -96,7 +94,7 @@ Yes. Flights that you imported before stay available in the local library.
 
 ## Build from source
 
-You need Node.js 24 or newer, Rust stable and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/).
+You need Node.js 24, Rust stable and the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/).
 
 ```sh
 git clone https://github.com/YoupSpace/astronav-mc.git
@@ -113,7 +111,7 @@ Report bugs and ideas in the [issues](https://github.com/YoupSpace/astronav-mc/i
 
 ## Support
 
-Read the [troubleshooting guide](https://wiki.youpspace.com/) first. For other questions, email [youpspace@outlook.com](mailto:youpspace@outlook.com) or use the [support page](https://youpspace.com/support/).
+Read the [troubleshooting guide](https://wiki.youpspace.com/troubleshooting/) first. For other questions, email [youpspace@outlook.com](mailto:youpspace@outlook.com) or use the [support page](https://youpspace.com/support/).
 
 ## License
 
