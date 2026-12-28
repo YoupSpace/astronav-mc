@@ -1,0 +1,18 @@
+# Frontend dependencies and build output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
+# Rust/Tauri build output
+target/
+debug/
+*.pdb
+**/*.rs.bk
+
+# Local logs and environment overrides
+*.log
+.env
+.env.*.local

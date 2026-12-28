@@ -1,0 +1,3 @@
+# Prettier expects LF, also in a checkout on Windows.
+* text=auto eol=lf
+*.glb binary
