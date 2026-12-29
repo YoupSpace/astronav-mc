@@ -244,4 +244,7 @@ pub struct LibraryMetadata {
     /// None in metadata from before the field existed.
     #[serde(default)]
     pub summary: Option<FlightSummary>,
+    /// A flight by YoupSpace that comes with the app, so not a flight of the user.
+    #[serde(default)]
+    pub example: bool,
 }

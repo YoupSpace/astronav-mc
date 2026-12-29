@@ -8,6 +8,18 @@ The section of a version is also the text of its GitHub release.
 
 ## [Unreleased]
 
+### Added
+
+- Two example flights by YoupSpace, on a B4-4 and a C6-5 motor, so you can try the replay and the
+  overlay studio before your own first flight. They are marked **Example**, do not count in the
+  slides on Overview, and stay away once you delete them. **Settings → Application** removes
+  both or puts them back.
+
+### Fixed
+
+- The help link of the replay opens the wiki page about the replay instead of the one about the
+  video overlay.
+
 ## [0.6.0] - 2026-12-28
 
 ### Added

@@ -6,6 +6,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import FlightReplayPage from './FlightReplayPage';
 import { api } from '../api';
 import { useReplayView } from '../replay/view';
+import type { LibraryFlight } from '../types';
 
 vi.mock('../components/TelemetryChart', () => ({
   default: ({ chart }: { chart: { title: string } }) => <div>{chart.title} enlarged</div>,
@@ -68,6 +69,19 @@ describe('FlightReplayPage', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Analysis' }));
     expect(screen.getByRole('region', { name: 'Analysis' })).toHaveFocus();
     expect(scrollIntoView).toHaveBeenCalled();
+  });
+
+  it('says that an example is not a flight of the user', async () => {
+    vi.mocked(api.openLocal).mockResolvedValue(flight);
+    vi.mocked(api.library).mockResolvedValue([
+      {
+        flightId: 'example-1',
+        sourceFilename: 'YoupSpace example B4-4.csv',
+        example: true,
+      } as LibraryFlight,
+    ]);
+    renderPage('/replay/local/example-1');
+    expect(await screen.findByText('Flown by YoupSpace, not your flight')).toBeInTheDocument();
   });
 
   it('shows the values at the cursor and jumps to a phase', async () => {

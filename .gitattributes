@@ -1,3 +1,5 @@
 # Prettier expects LF, also in a checkout on Windows.
 * text=auto eol=lf
 *.glb binary
+# Real flight logs, kept byte for byte as the Nano wrote them.
+src-tauri/example-flights/*.csv -text

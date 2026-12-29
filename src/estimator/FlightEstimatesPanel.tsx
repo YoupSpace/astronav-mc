@@ -52,7 +52,14 @@ function CopyButton({ text }: { text: string }) {
   );
 }
 
-function EstimateList({ title, text, settings }: { title: string; text?: string; settings: EstimatedSettings }) {
+interface ListProps {
+  title: string;
+  text?: string;
+  settings: EstimatedSettings;
+  copy: boolean;
+}
+
+function EstimateList({ title, text, settings, copy }: ListProps) {
   const units = useUnits();
   const range = (quantity: Quantity, value: number, margin: number) =>
     `${formatNumber(units.show(quantity, value))} ± ${formatNumber(units.show(quantity, margin))} ${units.label(quantity)}`;
@@ -66,7 +73,7 @@ function EstimateList({ title, text, settings }: { title: string; text?: string;
         <dt>Speed</dt>
         <dd>{range('speed', settings.estimatedSpeedMps, settings.speedMarginMps)}</dd>
       </dl>
-      <CopyButton text={iniLines(settings).join('\n')} />
+      {copy && <CopyButton text={iniLines(settings).join('\n')} />}
     </div>
   );
 }
@@ -137,8 +144,15 @@ export function EstimateSummary({ analysis, flown }: { analysis: Analysis; flown
   );
 }
 
-/** `flown`: apogee above the pad and top speed of the climb, from the replay's flight numbers. */
-export default function FlightEstimatesPanel({ analysis, flown = {} }: { analysis: Analysis; flown?: Flown }) {
+interface PanelProps {
+  analysis: Analysis;
+  /** Apogee above the pad and top speed of the climb, from the replay's flight numbers. */
+  flown?: Flown;
+  /** An example flight is from another rocket, so its values must not end up in the user's settings. */
+  example?: boolean;
+}
+
+export default function FlightEstimatesPanel({ analysis, flown = {}, example = false }: PanelProps) {
   const settings = analysis.flightSettings;
   const blind = baroBlind(analysis);
   const { height, speed, suggested } = settings ? compareFlight(settings, blind ? {} : flown) : {};
@@ -158,11 +172,16 @@ export default function FlightEstimatesPanel({ analysis, flown = {} }: { analysi
       {suggested ? (
         <EstimateList
           title="Suggested estimates"
-          text="Based on this flight, for the same rocket and motor."
+          text={
+            example
+              ? 'For the rocket of this example. Do not use them for your own rocket.'
+              : 'Based on this flight, for the same rocket and motor.'
+          }
           settings={suggested}
+          copy={!example}
         />
       ) : (
-        settings && <EstimateList title="Estimates of this flight" settings={settings} />
+        settings && <EstimateList title="Estimates of this flight" settings={settings} copy={!example} />
       )}
     </section>
   );

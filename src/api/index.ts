@@ -41,6 +41,7 @@ export const api = {
   openLocal: (flightId: string, full = false) =>
     invoke<FlightData>('open_library_flight', { flightId, limit: full ? 0 : 10000 }),
   deleteLocal: (flightId: string) => invoke<void>('delete_library_flight', { flightId }),
+  setExampleFlights: (shown: boolean) => invoke<void>('set_example_flights', { shown }),
   exportLocal: (flightId: string, destination: string) =>
     invoke<void>('export_library_flight', { flightId, destination }),
   beginOverlayExport: (input: string, output: string) =>

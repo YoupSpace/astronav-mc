@@ -24,6 +24,14 @@ describe('FlightEstimatesPanel', () => {
     expect(screen.getByText('Based on this flight, for the same rocket and motor.')).toBeInTheDocument();
   });
 
+  it('does not offer the estimates of an example flight for the settings of the user', () => {
+    render(
+      <FlightEstimatesPanel analysis={{ ...base, flightSettings }} flown={{ heightM: 285, speedMps: 80 }} example />,
+    );
+    expect(screen.getByText(/Do not use them for your own rocket/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Copy for Settings.ini' })).not.toBeInTheDocument();
+  });
+
   it('says in a few words whether the flight stayed inside its estimates', () => {
     const flown = { heightM: 285, speedMps: 120 };
     const { rerender } = render(<EstimateSummary analysis={{ ...base, flightSettings }} flown={flown} />);

@@ -33,6 +33,14 @@ describe('flown flights', () => {
     expect(highest(flights)?.label).toBe('Recovered flight');
   });
 
+  it('leaves out the example flights, also when they are the highest', () => {
+    const example = entry('YoupSpace example C6-5.csv', '', '2026-01-01', 192, 285);
+    example.local!.example = true;
+    const flights = flownFlights([entry('Flight_00000001.csv', 'A', '2026-01-02', 50), example]);
+    expect(flights.map(({ label }) => label)).toEqual(['Flight 1']);
+    expect(flownFlights([example])).toEqual([]);
+  });
+
   it('compares only flights with an estimate that really flew', () => {
     const flights = flownFlights([
       entry('Flight_00000001.csv', 'A', '1', 90, 100),

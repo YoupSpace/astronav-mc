@@ -18,10 +18,12 @@ interface Props {
   numbers?: FlightNumbers;
   waiting: boolean;
   findings: Finding[];
+  /** A flight by YoupSpace that comes with the app. */
+  example?: boolean;
 }
 
 /** What the user reads once per flight, below the charts. */
-export default function FlightAnalysis({ ref, samples, analysis, numbers, waiting, findings }: Props) {
+export default function FlightAnalysis({ ref, samples, analysis, numbers, waiting, findings, example }: Props) {
   const units = useUnits();
   const moments = useMemo(
     () => (numbers ? flightMoments(samples, analysis, numbers) : []),
@@ -84,6 +86,7 @@ export default function FlightAnalysis({ ref, samples, analysis, numbers, waitin
         <FlightEstimatesPanel
           analysis={analysis}
           flown={{ heightM: numbers?.apogeeM, speedMps: numbers?.maxSpeedMps }}
+          example={example}
         />
       )}
       {findings.length > 0 && (

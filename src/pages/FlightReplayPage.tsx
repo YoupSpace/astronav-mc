@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play, RotateCcw } from 'lucide-react';
 import { useParams } from 'react-router-dom';
 import { message } from '../api';
-import { useDevice, useFlight, useFlightName } from '../api/queries';
+import { useDevice, useFlight, useFlightName, useIsExample } from '../api/queries';
 import Attitude3D, { AXIS_COLORS } from '../components/Attitude3D';
 import RocketReplay from '../components/RocketReplay';
 import { useUnits } from '../units/units';
@@ -54,6 +54,7 @@ export default function FlightReplayPage() {
   const device = useDevice();
   const query = useFlight(source, id);
   const flightName = useFlightName(source, id);
+  const example = useIsExample(source, id);
   const reveal = useReveal(query.isLoading);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
@@ -199,7 +200,11 @@ export default function FlightReplayPage() {
       <SectionHeader
         title={flightName ?? 'Flight replay'}
         help={wiki.replay}
-        meta={`${sourceLabel} · ${analysis.sampleCount.toLocaleString('en-US')} samples`}
+        meta={
+          example
+            ? 'Flown by YoupSpace, not your flight'
+            : `${sourceLabel} · ${analysis.sampleCount.toLocaleString('en-US')} samples`
+        }
         action={
           <>
             <div className="page-tabs" role="tablist" aria-label="Chart layout">
@@ -362,6 +367,7 @@ export default function FlightReplayPage() {
           numbers={numbers}
           waiting={waiting}
           findings={findings}
+          example={example}
         />
       </div>
       {large && (

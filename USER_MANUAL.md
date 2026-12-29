@@ -137,6 +137,7 @@ If something else changed `Settings.ini` after Mission Control read it, saving s
 
 - **Units**: metric (m, m/s, °C) or imperial (ft, ft/s, °F), for everything Mission Control shows. `Settings.ini` and the flight logs stay metric, and switching units never changes a setting. The inputs of the estimate also stay metric.
 - **Updates**: check for a new version at each start, or now.
+- **Example flights**: show the two [example flights](#example-flights) of YoupSpace, or take them out of your local library.
 - **Discord**: show the current page and the name of the flight you replay on your Discord profile.
 
 ## Flights
@@ -155,6 +156,16 @@ Each row shows where the flight is, its altitude curve, maximum altitude, maximu
 > You cannot undo a delete. Import a flight before you delete it from the Nano.
 
 A log that cannot be read shows the reason instead of its numbers. You can only delete it. The other logs still work.
+
+### Example flights
+
+Mission Control comes with two real flights by YoupSpace, on a B4-4 and a C6-5 motor. Use them to try the replay and the overlay studio before your first flight. They are not your flights:
+
+- They have the label **Example** and the text **Flown by YoupSpace, not your flight**.
+- They are always below your own flights and do not count in the slides on **Overview**.
+- Their estimates belong to another rocket, so the replay has no button to copy them.
+
+You can delete them like any other flight, and Mission Control does not add them again by itself. To remove both at once, or to put them back, use **Example flights** in the [application settings](#application-settings).
 
 ## Replay
 
@@ -236,7 +247,7 @@ Select **Analysis**, or scroll down, for the details:
 
 ## Overlay studio
 
-**Overlay studio** puts the telemetry of a flight on your launch video. It uses flights from the local library, so [import](#flights) the flight first. The video stays on your computer.
+**Overlay studio** puts the telemetry of a flight on your launch video. It uses flights from the local library, so [import](#flights) the flight first, or try it with an [example flight](#example-flights). The video stays on your computer.
 
 > [!IMPORTANT]
 > The export needs FFmpeg and FFprobe, which are not part of Mission Control. On Windows, run `winget install Gyan.FFmpeg`. On Linux, install the `ffmpeg` package of your distribution. To use another copy, set `ASTRONAV_FFMPEG_DIR` to the folder with both programs.

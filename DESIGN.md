@@ -23,6 +23,8 @@ screen.
   focus is on them, so a number does not disappear while the user reads it, and they never move alone with
   `prefers-reduced-motion`. A slide without data is left out.
 - Flights lists each flight once, with the places that have a copy. All altitude curves use one height scale.
+- The example flights by YoupSpace must never look like flights of the user. Name the owner wherever one is shown, and
+  leave them out of every total or comparison.
 - The replay has all charts on one time axis with one cursor, and the 3D view next to them. A chart can be
   enlarged. The bar above the charts gives the verdict of the flight
   computer: a problem such as a blocked pyro must be visible without a click. What the user reads once per flight is in
