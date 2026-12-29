@@ -9,6 +9,28 @@ use std::{
     io::{Read, Write},
     path::{Path, PathBuf},
 };
+struct ExampleFlight {
+    /// Fixed, so the flight stays recognizable when its metadata is damaged.
+    id: &'static str,
+    filename: &'static str,
+    csv: &'static [u8],
+}
+/// Real flights by YoupSpace. The file name names the owner, because exports and lists show only that.
+const EXAMPLES: [ExampleFlight; 2] = [
+    ExampleFlight {
+        id: "5d0f6c1e-3b44-4a53-9c0e-a57f00000003",
+        filename: "YoupSpace example B4-4.csv",
+        csv: include_bytes!("../../example-flights/flight-3-b4-4.csv"),
+    },
+    ExampleFlight {
+        id: "5d0f6c1e-3b44-4a53-9c0e-a57f00000004",
+        filename: "YoupSpace example C6-5.csv",
+        csv: include_bytes!("../../example-flights/flight-4-c6-5.csv"),
+    },
+];
+fn example(id: &str) -> Option<&'static ExampleFlight> {
+    EXAMPLES.iter().find(|flight| flight.id == id)
+}
 #[derive(Clone)]
 pub struct FlightLibrary {
     root: PathBuf,
@@ -32,6 +54,39 @@ impl FlightLibrary {
     }
     fn flights(&self) -> PathBuf {
         self.root.join("flights")
+    }
+    /// Adds the example flights once. The marker keeps a deleted example from coming back.
+    pub fn add_examples(&self) -> Result<()> {
+        if self.examples_marker().exists() {
+            return Ok(());
+        }
+        self.set_examples(true)
+    }
+    fn examples_marker(&self) -> PathBuf {
+        self.root.join("example-flights-added")
+    }
+    /// Puts every missing example flight in the library, or takes all of them out.
+    pub fn set_examples(&self, shown: bool) -> Result<()> {
+        for flight in &EXAMPLES {
+            let present = self.flights().join(flight.id).exists();
+            if !shown && present {
+                self.delete(flight.id)?;
+            }
+            if !shown || present {
+                continue;
+            }
+            self.store(
+                flight.id.into(),
+                &flights::parse_reader(flight.csv)?,
+                hash_bytes(flight.csv),
+                None,
+                flight.filename.into(),
+                |original| {
+                    fs::write(original, flight.csv).map_err(|e| AppError::Storage(e.to_string()))
+                },
+            )?;
+        }
+        fs::write(self.examples_marker(), b"").map_err(|e| AppError::Storage(e.to_string()))
     }
     pub fn list(&self) -> Result<Vec<LibraryMetadata>> {
         let mut out = Vec::new();
@@ -62,7 +117,12 @@ impl FlightLibrary {
                 }
             }
         }
-        out.sort_by(|a, b| b.imported_at.cmp(&a.imported_at));
+        // The user's own flights first, newest import on top.
+        out.sort_by(|a, b| {
+            a.example
+                .cmp(&b.example)
+                .then_with(|| b.imported_at.cmp(&a.imported_at))
+        });
         Ok(out)
     }
     /// `Ok(None)` means missing or damaged, so rebuild it. Other IO errors are returned, so a
@@ -116,7 +176,9 @@ impl FlightLibrary {
             flight_id: id.into(),
             device_type: "astronav-nano".into(),
             device_serial: None,
-            source_filename: "Recovered flight.csv".into(),
+            source_filename: example(id)
+                .map_or("Recovered flight.csv", |flight| flight.filename)
+                .into(),
             imported_at: chrono::Utc::now().to_rfc3339(),
             duration_ms: data.analysis.duration_ms,
             sample_count: data.analysis.sample_count,
@@ -134,6 +196,7 @@ impl FlightLibrary {
             content_hash: hash_file(&original)?,
             altitude_curve: Some(data.analysis.altitude_curve),
             summary: Some(data.analysis.summary),
+            example: example(id).is_some(),
         };
         let bytes =
             serde_json::to_vec_pretty(&metadata).map_err(|e| AppError::Storage(e.to_string()))?;
@@ -154,11 +217,29 @@ impl FlightLibrary {
         }) {
             return Ok(found);
         }
-        let id = uuid::Uuid::new_v4().to_string();
+        self.store(
+            uuid::Uuid::new_v4().to_string(),
+            &data,
+            hash,
+            serial,
+            filename,
+            |original| copy_sync(source, original),
+        )
+    }
+    /// Builds the flight in a hidden folder first, so a failure never leaves half a flight in the library.
+    fn store(
+        &self,
+        id: String,
+        data: &FlightData,
+        hash: String,
+        serial: Option<String>,
+        filename: String,
+        write_original: impl FnOnce(&Path) -> Result<()>,
+    ) -> Result<LibraryMetadata> {
         let temp = self.flights().join(format!(".import-{id}"));
         fs::create_dir(&temp).map_err(|e| AppError::Storage(e.to_string()))?;
         let result = (|| {
-            copy_sync(source, &temp.join("original.csv"))?;
+            write_original(&temp.join("original.csv"))?;
             let a = &data.analysis;
             let meta = LibraryMetadata {
                 schema_version: 1,
@@ -175,6 +256,7 @@ impl FlightLibrary {
                 content_hash: hash,
                 altitude_curve: Some(a.altitude_curve.clone()),
                 summary: Some(a.summary.clone()),
+                example: example(&id).is_some(),
             };
             let bytes =
                 serde_json::to_vec_pretty(&meta).map_err(|e| AppError::Storage(e.to_string()))?;
@@ -366,6 +448,86 @@ mod tests {
             library.list().unwrap()[0].altitude_curve,
             imported.altitude_curve
         );
+    }
+
+    #[test]
+    fn example_flights_are_added_once_and_stay_deleted() {
+        let root = tempfile::tempdir().unwrap();
+        let library = FlightLibrary::new(root.path().to_path_buf()).unwrap();
+        let own = library
+            .import(Path::new(FIXTURE), Some("AN-1".into()), "Flight.csv".into())
+            .unwrap();
+        library.add_examples().unwrap();
+
+        let listed = library.list().unwrap();
+        assert_eq!(listed.len(), 3);
+        assert_eq!(listed[0].flight_id, own.flight_id, "own flights come first");
+        assert!(!listed[0].example);
+        for flight in &listed[1..] {
+            assert!(flight.example);
+            assert!(flight.source_filename.starts_with("YoupSpace example"));
+            assert_eq!(flight.device_serial, None);
+        }
+        let apogees = EXAMPLES.map(|flight| {
+            let data = library.load(flight.id).unwrap();
+            data.analysis.summary.apogee_m.unwrap().round()
+        });
+        assert_eq!(apogees, [68.0, 192.0]);
+
+        library.delete(EXAMPLES[0].id).unwrap();
+        // The next start of the app.
+        let library = FlightLibrary::new(root.path().to_path_buf()).unwrap();
+        library.add_examples().unwrap();
+        let listed = library.list().unwrap();
+        assert_eq!(listed.len(), 2);
+        assert!(
+            listed
+                .iter()
+                .all(|flight| flight.flight_id != EXAMPLES[0].id)
+        );
+    }
+
+    #[test]
+    fn the_setting_removes_and_restores_only_the_example_flights() {
+        let root = tempfile::tempdir().unwrap();
+        let library = FlightLibrary::new(root.path().to_path_buf()).unwrap();
+        let own = library
+            .import(Path::new(FIXTURE), Some("AN-1".into()), "Flight.csv".into())
+            .unwrap();
+        library.add_examples().unwrap();
+
+        library.set_examples(false).unwrap();
+        library.add_examples().unwrap();
+        let listed = library.list().unwrap();
+        assert_eq!(listed.len(), 1);
+        assert_eq!(listed[0].flight_id, own.flight_id);
+
+        library.set_examples(true).unwrap();
+        assert_eq!(library.list().unwrap().len(), 3);
+        // One deleted by hand comes back, the other is not added twice.
+        library.delete(EXAMPLES[0].id).unwrap();
+        library.set_examples(true).unwrap();
+        assert_eq!(library.list().unwrap().len(), 3);
+    }
+
+    #[test]
+    fn an_example_flight_with_damaged_metadata_is_still_an_example() {
+        let root = tempfile::tempdir().unwrap();
+        let library = FlightLibrary::new(root.path().to_path_buf()).unwrap();
+        library.add_examples().unwrap();
+        let metadata = root
+            .path()
+            .join("flights")
+            .join(EXAMPLES[1].id)
+            .join("metadata.json");
+        fs::write(metadata, b"damaged").unwrap();
+        let listed = library.list().unwrap();
+        let recovered = listed
+            .iter()
+            .find(|flight| flight.flight_id == EXAMPLES[1].id)
+            .unwrap();
+        assert!(recovered.example);
+        assert_eq!(recovered.source_filename, EXAMPLES[1].filename);
     }
 
     #[test]

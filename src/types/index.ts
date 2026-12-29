@@ -194,6 +194,8 @@ export interface LibraryFlight {
   contentHash: string;
   altitudeCurve?: number[] | null;
   summary?: FlightSummary | null;
+  /** A flight by YoupSpace that comes with the app, so not a flight of the user. */
+  example?: boolean;
 }
 
 export interface UpdateInfo {

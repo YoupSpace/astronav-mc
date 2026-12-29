@@ -28,6 +28,7 @@ const logNumber = (name: string) => /^Flight_0*(\d+)\.csv$/i.exec(name)?.[1];
 /**
  * The flights with a known altitude, oldest first. The logs hold no date, so the flights of the connected
  * flight computer go last, in the order of their number, and the others in the order of their import.
+ * The example flights are left out: they say nothing about the rockets of the user.
  */
 export function flownFlights(entries: FlightEntry[], serial?: string | null): FlownFlight[] {
   const order = ({ name, device, local }: FlightEntry) => ({
@@ -35,7 +36,8 @@ export function flownFlights(entries: FlightEntry[], serial?: string | null): Fl
     number: Number(logNumber(name) ?? 0),
     imported: local?.importedAt ?? '',
   });
-  return [...entries]
+  return entries
+    .filter(({ local }) => !local?.example)
     .sort((left, right) => {
       const a = order(left);
       const b = order(right);

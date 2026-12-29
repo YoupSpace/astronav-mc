@@ -57,6 +57,12 @@ export function useFlightName(source: string | undefined, id: string | undefined
     : library.data?.find(flight => flight.flightId === id)?.sourceFilename;
 }
 
+/** Whether this is a flight by YoupSpace that comes with the app. */
+export function useIsExample(source: string | undefined, id: string | undefined) {
+  const library = useQuery({ queryKey: queryKeys.library, queryFn: api.library, enabled: source === 'local' });
+  return source === 'local' && Boolean(library.data?.find(flight => flight.flightId === id)?.example);
+}
+
 /** One flight's telemetry. Replay uses a downsampled copy; `full` loads every sample (overlay preview, matching the export). */
 export const useFlight = (source: string | undefined, id: string | undefined, full = false, enabled = true) =>
   useQuery({

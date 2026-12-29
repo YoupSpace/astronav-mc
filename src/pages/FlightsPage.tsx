@@ -32,12 +32,14 @@ function FlightRow({ entry, curveTop, actions }: { entry: FlightEntry; curveTop:
     <div className="flight-row" role="row">
       <div className="flight-row__name" role="cell">
         <strong>{entry.name}</strong>
+        {local?.example && <Badge>Example</Badge>}
         {warnings > 0 && (
           <Badge tone="warning">
             {warnings} warning{warnings === 1 ? '' : 's'}
           </Badge>
         )}
-        {local && (
+        {local?.example && <small>Flown by YoupSpace, not your flight</small>}
+        {local && !local.example && (
           <small>
             {local.deviceSerial ?? 'Unknown computer'} · {local.sampleCount.toLocaleString('en-US')} samples · imported{' '}
             {new Date(local.importedAt).toLocaleDateString()}
@@ -157,15 +159,11 @@ export default function FlightsPage() {
   });
   const deleteFlight = useMutation({
     ...track,
-    mutationFn: async ({ id, confirmed }: { id: string; confirmed?: boolean }) => {
-      if (
-        !confirmed &&
-        !(await confirm('Delete this flight from the local library? This cannot be undone.', {
-          title: 'Delete local flight',
-          kind: 'warning',
-        }))
-      )
-        return false;
+    mutationFn: async ({ id, confirmed, example }: { id: string; confirmed?: boolean; example?: boolean }) => {
+      const question = example
+        ? 'Delete this example flight? You can put it back under Settings → Application.'
+        : 'Delete this flight from the local library? This cannot be undone.';
+      if (!confirmed && !(await confirm(question, { title: 'Delete local flight', kind: 'warning' }))) return false;
       await api.deleteLocal(id);
       return true;
     },
@@ -255,7 +253,7 @@ export default function FlightsPage() {
           onClick={() => {
             if (device && copy) setChoosing(entry);
             else if (device) deleteDeviceFlight.mutate({ id: device.id });
-            else if (copy) deleteFlight.mutate({ id: copy.flightId });
+            else if (copy) deleteFlight.mutate({ id: copy.flightId, example: copy.example });
           }}
         >
           <Trash2 size={16} />

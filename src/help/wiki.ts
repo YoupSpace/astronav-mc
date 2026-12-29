@@ -13,7 +13,7 @@ export const wiki = {
   settingsNotApplied: `${WIKI}/troubleshooting/#settings-do-not-change`,
   nanoSettings: `${WIKI}/configuration/#available-settings`,
   flightLogs: `${WIKI}/software/flight-logs-readout/`,
-  replay: `${WIKI}/software/data-overlay/`,
+  replay: `${WIKI}/software/mission-replay/`,
   firmwareUpdate: `${WIKI}/firmware-update/#method-1-update-with-astronav-mc`,
 } as const;
 

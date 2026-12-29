@@ -365,6 +365,11 @@ async fn delete_library_flight(state: State<'_, AppState>, flight_id: String) ->
     state.library.delete(&flight_id)
 }
 #[tauri::command]
+async fn set_example_flights(state: State<'_, AppState>, shown: bool) -> Result<()> {
+    let _busy = state.busy.begin_operation()?;
+    state.library.set_examples(shown)
+}
+#[tauri::command]
 async fn export_library_flight(
     state: State<'_, AppState>,
     flight_id: String,
@@ -500,10 +505,15 @@ pub fn run() {
                 .and_then(|i| std::env::args().nth(i + 1))
                 .map(PathBuf::from)
                 .or_else(|| std::env::var_os("ASTRONAV_MOCK_NANO_PATH").map(PathBuf::from));
+            let library = FlightLibrary::new(app_data.clone()).map_err(|e| e.to_string())?;
+            // The app works without them, so a failure must not stop the start.
+            if let Err(error) = library.add_examples() {
+                tracing::warn!(%error, "could not add the example flights");
+            }
             let state = AppState {
                 mock,
                 selected: Mutex::new(None),
-                library: FlightLibrary::new(app_data.clone()).map_err(|e| e.to_string())?,
+                library,
                 recovery: app_data.join("recovery"),
                 busy: BusyTracker::new(),
                 pending_update: Mutex::new(None),
@@ -533,6 +543,7 @@ pub fn run() {
             list_library_flights,
             open_library_flight,
             delete_library_flight,
+            set_example_flights,
             export_library_flight,
             begin_overlay_export,
             write_overlay_frame,

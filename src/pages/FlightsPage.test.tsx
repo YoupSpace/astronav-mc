@@ -110,6 +110,29 @@ describe('FlightsPage', () => {
     expect(only.queryByRole('button', { name: 'Import' })).not.toBeInTheDocument();
   });
 
+  it('marks an example flight as not flown by the user', async () => {
+    vi.mocked(api.library).mockResolvedValue([
+      localFlight,
+      {
+        ...localFlight,
+        flightId: 'example-1',
+        sourceFilename: 'YoupSpace example B4-4.csv',
+        deviceSerial: undefined,
+        example: true,
+      },
+    ]);
+    vi.mocked(confirm).mockResolvedValue(true);
+    renderPage();
+    const example = within(await row('YoupSpace example B4-4.csv'));
+    expect(example.getByText('Example')).toBeInTheDocument();
+    expect(example.getByText(/Flown by YoupSpace, not your flight/)).toBeInTheDocument();
+    expect(example.queryByText(/imported/)).not.toBeInTheDocument();
+    expect(within(await row('Flight_001.csv')).queryByText('Example')).not.toBeInTheDocument();
+    await userEvent.click(example.getByRole('button', { name: 'Delete from the local library' }));
+    expect(confirm).toHaveBeenCalledWith(expect.stringContaining('You can put it back'), expect.anything());
+    expect(api.deleteLocal).toHaveBeenCalledWith('example-1');
+  });
+
   it('shows the library when no flight computer is connected', async () => {
     vi.mocked(api.device).mockRejectedValue({ code: 'DEVICE_NOT_FOUND', message: 'No flight computer was found' });
     renderPage();
