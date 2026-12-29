@@ -4,7 +4,7 @@ How to build, test and find your way around the code. For using the app, see the
 [README](../README.md) and the [user manual](../USER_MANUAL.md).
 
 AstroNav Mission Control is a Tauri 2 app: a Rust backend with a React frontend. The contract with
-the Nano firmware is in [USB_INTERFACE.md](../USB_INTERFACE.md).
+the Nano firmware is in [USB_INTERFACE.md](USB_INTERFACE.md).
 
 ## Network access
 
@@ -28,7 +28,7 @@ the privacy text in `README.md` and `README.nl.md`.
 
 ### Prerequisites
 
-- Node.js 24 or newer.
+- Node.js 24, the version that CI uses. Some tests fail on Node.js 26.
 - Rust stable.
 - **Windows:** the Tauri 2 prerequisites, Microsoft C++ Build Tools and WebView2.
 - **Linux:** the packages CI installs on Ubuntu 22.04:
@@ -74,20 +74,21 @@ settings, use a copy of `src-tauri/tests/fixtures/mock-nano` instead.
 
 ### Checks
 
-```powershell
+`just check` runs all of these:
+
+```sh
 npm run typecheck
 npm run lint
 npm run format:check
 npm test
-Push-Location src-tauri
-cargo fmt --check
-cargo clippy --all-targets -- -D warnings
-cargo test
-Pop-Location
+cargo fmt --manifest-path src-tauri/Cargo.toml --check
+cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings
+cargo test --manifest-path src-tauri/Cargo.toml
 ```
 
-`CI` (`.github/workflows/ci.yml`) runs all of these, plus an unbundled
-release build, on Windows and Ubuntu 22.04 for every pull request and every push to `main`.
+`CI` (`.github/workflows/ci.yml`) runs them on Windows and Ubuntu 22.04 for pull requests and pushes to
+`main`, plus a release build: without an installer on Windows, and as an AppImage on Ubuntu. It skips
+changes to only Markdown, `assets/` or `LICENSE`.
 
 ### Build
 
@@ -122,10 +123,9 @@ and ECharts for telemetry.
 `src/assets/astronav-nano.glb` is the Nano V1.3 board, converted and simplified from its EasyEDA STEP
 export. The board colors, gold pads and flash chip were added during the conversion.
 
-A future MK1 implementation should add another `FlightComputer` where file-based operations
-apply, and a separate `SerialTelemetrySource` contract with connect, disconnect and sample-stream
-semantics that maps samples into the existing optional `TelemetrySample` model. No serial
-telemetry code exists today.
+To support another flight computer that stores files, add another `FlightComputer`. The unused
+`SerialTelemetrySource` in `src-tauri/src/devices/serial_future.rs` is a draft contract for live telemetry
+over serial. The app has no serial telemetry today.
 
 ## Local data
 
@@ -161,7 +161,7 @@ pixels.
 
 ## Troubleshooting
 
-- **Nano not detected:** confirm it is in USB storage mode, that the root file is named exactly
+- **Nano not detected:** confirm that it is powered by USB, that the root file is named exactly
   `Settings.ini`, and that `MAGIC` and `VERSION` match the specification. A drive with a
   similarly named file is rejected.
 - **Several Nanos connected:** select the intended serial number on Overview.
@@ -207,7 +207,7 @@ The AppImage also contains system libraries from Ubuntu 22.04, such as WebKitGTK
 workflow builds the AppImage once to see which ones, collects their licenses with
 `scripts/appimage-licenses.mjs`, and then builds the released AppImage with those files in `usr/share`.
 `usr/share/doc/astronav-mission-control/SYSTEM_LIBRARIES.txt` lists every package with a link to its source.
-The script stops on a library that no Ubuntu package owns, and CI runs it on every pull request.
+The script stops on a library that no Ubuntu package owns, and CI runs it too.
 
 The program that starts the AppImage comes from the AppImage project. Its licenses are in
 `scripts/appimage-starter-licenses.txt`, which names the exact version. The build downloads the newest

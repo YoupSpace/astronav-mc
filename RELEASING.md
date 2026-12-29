@@ -34,20 +34,7 @@ pre-releases, so testers download them by hand.
 - [ ] If the user manual or the README needs updating for this release, do it now:
       [USER_MANUAL.md](USER_MANUAL.md), [README.md](README.md) and
       [README.nl.md](README.nl.md). Keep the English and Dutch READMEs in step.
-- [ ] Run the local checks:
-
-  ```powershell
-  npm run typecheck
-  npm run lint
-  npm run format:check
-  npm test
-  node scripts/check-version.mjs vX.Y.Z
-  Push-Location src-tauri
-  cargo fmt --check
-  cargo clippy --all-targets -- -D warnings
-  cargo test
-  Pop-Location
-  ```
+- [ ] Run the [checks](docs/development.md#checks), and then `node scripts/check-version.mjs vX.Y.Z`.
 
 - [ ] Test the build by hand with a real Nano on Windows and, for releases that touch device or
       platform code, on Linux: detection, a settings save with read-back, eject, import, replay,

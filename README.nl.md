@@ -14,8 +14,6 @@ Stel je AstroNav Nano in, importeer vluchtlogs en speel je missies opnieuw af.
 
 <a href="https://github.com/YoupSpace/astronav-mc/releases/latest"><img src="https://img.shields.io/github/v/release/YoupSpace/astronav-mc?style=flat&labelColor=071018&color=1b8f83&logo=github&label=Versie" alt="Versie"></a>
 <a href="https://github.com/YoupSpace/astronav-mc/releases"><img src="https://img.shields.io/github/downloads/YoupSpace/astronav-mc/total?style=flat&labelColor=071018&color=1b8f83&label=Downloads" alt="Downloads"></a>
-<img src="https://img.shields.io/badge/Windows-10%20%7C%2011-1b8f83?style=flat&labelColor=071018" alt="Windows 10 en 11">
-<img src="https://img.shields.io/badge/Linux-x86__64-1b8f83?style=flat&labelColor=071018" alt="Linux x86_64">
 <a href="LICENSE"><img src="https://img.shields.io/badge/Licentie-GPL--3.0-1b8f83?style=flat&labelColor=071018" alt="Licentie: GPL-3.0"></a>
 
 </div>
@@ -47,13 +45,13 @@ AstroNav MC leest en schrijft bestanden op een Nano in USB-opslagmodus. De app t
 1. **Installeren.** Download AstroNav MC uit de [nieuwste release](https://github.com/YoupSpace/astronav-mc/releases/latest).
    - **Windows:** voer het installatieprogramma (`*-setup.exe`) uit. Je hebt geen beheerdersrechten nodig.
    - **Linux:** download de `*.AppImage`, maak hem uitvoerbaar (`chmod +x`) en start hem. De AppImage werkt zichzelf bij. Op Debian of Ubuntu kun je ook het `*.deb`-pakket installeren, en op Fedora of openSUSE het `*.rpm`-pakket.
-2. **Aansluiten.** Voed je AstroNav Nano via USB en zet hem in USB-opslagmodus. AstroNav MC vindt hem automatisch.
+2. **Aansluiten.** Sluit je AstroNav Nano aan via USB. Hij gaat dan vanzelf naar de USB-opslagmodus, en AstroNav MC vindt hem automatisch.
 3. **Vliegen en terugkijken.** Stel je Nano in onder **Settings** en open of importeer daarna je vluchtlogs onder **Flights** om de missie af te spelen.
 
 De [handleiding van AstroNav MC](https://wiki.youpspace.com/software/astronav-mc/) beschrijft elk scherm in detail.
 
 > [!WARNING]
-> De AstroNav Nano kan ontstekings- en bergingshardware aansturen. Lees de [veiligheidsdocumentatie](https://wiki.youpspace.com/) voordat je een batterij, E-match of andere pyrohardware aansluit. Laat **Fire apogee pyro** uitgeschakeld, tenzij je bergingssysteem is aangesloten en voor die uitgang is ingesteld.
+> De AstroNav Nano kan ontstekings- en bergingshardware aansturen. Lees de [veiligheidsdocumentatie](https://wiki.youpspace.com/safety/) voordat je een batterij, E-match of andere pyrohardware aansluit. Laat **Fire apogee pyro** uitgeschakeld, tenzij je bergingssysteem is aangesloten en voor die uitgang is ingesteld.
 
 ## Meer informatie
 
@@ -87,7 +85,7 @@ Discord-activiteit staat standaard uit. Zet je hem aan, dan praat de app alleen 
 <summary><b>Veelgestelde vragen</b></summary>
 
 **Mijn Nano wordt niet gevonden.**
-Controleer of de Nano in USB-opslagmodus staat en of je computer hem heeft gekoppeld. Open op Linux de schijf één keer in je bestandsbeheerder als je bureaublad USB-schijven niet automatisch koppelt. De [probleemoplossing](https://wiki.youpspace.com/) beschrijft meer stappen.
+Heb je de Nano uitgeworpen, trek hem dan los en sluit hem opnieuw aan. Controleer of je bestandsbeheerder de schijf toont. Open op Linux de schijf één keer in je bestandsbeheerder als je bureaublad USB-schijven niet automatisch koppelt. De [installatiehandleiding](https://wiki.youpspace.com/software/installation/#if-the-nano-is-not-detected) beschrijft meer stappen.
 
 **Kan ik AstroNav MC zonder Nano gebruiken?**
 Ja. Vluchten die je eerder hebt geïmporteerd, blijven beschikbaar in de lokale bibliotheek.
@@ -96,7 +94,7 @@ Ja. Vluchten die je eerder hebt geïmporteerd, blijven beschikbaar in de lokale 
 
 ## Zelf bouwen
 
-Je hebt Node.js 24 of nieuwer, Rust stable en de [vereisten van Tauri 2](https://v2.tauri.app/start/prerequisites/) nodig.
+Je hebt Node.js 24, Rust stable en de [vereisten van Tauri 2](https://v2.tauri.app/start/prerequisites/) nodig.
 
 ```sh
 git clone https://github.com/YoupSpace/astronav-mc.git
@@ -113,7 +111,7 @@ Meld bugs en ideeën bij de [issues](https://github.com/YoupSpace/astronav-mc/is
 
 ## Ondersteuning
 
-Lees eerst de [probleemoplossing](https://wiki.youpspace.com/). Voor andere vragen mail je naar [youpspace@outlook.com](mailto:youpspace@outlook.com) of gebruik je de [supportpagina](https://youpspace.com/support/).
+Lees eerst de [probleemoplossing](https://wiki.youpspace.com/troubleshooting/). Voor andere vragen mail je naar [youpspace@outlook.com](mailto:youpspace@outlook.com) of gebruik je de [supportpagina](https://youpspace.com/support/).
 
 ## Licentie
 
