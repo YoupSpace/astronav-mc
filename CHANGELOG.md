@@ -8,6 +8,8 @@ The section of a version is also the text of its GitHub release.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-29
+
 ### Added
 
 - Two example flights by YoupSpace, on a B4-4 and a C6-5 motor, so you can try the replay and the
@@ -339,7 +341,8 @@ The section of a version is also the text of its GitHub release.
   verification, flight log import and CSV export, mission replay with synchronized charts,
   overlay studio and signed self-updates on Windows.
 
-[Unreleased]: https://github.com/YoupSpace/astronav-mc/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/YoupSpace/astronav-mc/compare/v0.6.1...HEAD
+[0.6.1]: https://github.com/YoupSpace/astronav-mc/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/YoupSpace/astronav-mc/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/YoupSpace/astronav-mc/compare/v0.4.4...v0.5.0
 [0.4.4]: https://github.com/YoupSpace/astronav-mc/compare/v0.4.3...v0.4.4

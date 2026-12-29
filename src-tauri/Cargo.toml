@@ -1,6 +1,6 @@
 [package]
 name = "astronav-mission-control"
-version = "0.6.0"
+version = "0.6.1"
 description = "AstroNav Nano configuration and flight replay"
 authors = ["YoupSpace <youpspace@outlook.com>"]
 license = "GPL-3.0-only"
